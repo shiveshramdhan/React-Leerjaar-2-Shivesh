@@ -1,9 +1,107 @@
 .Layout {
     width: 80vw;
+    max-width: 1100px;
     margin: 0 auto;
+    padding: 28px 0 56px;
 }
 
 .Header {
+    padding: 14px 24px;
+    background: #15204b;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgb(21 32 75 / 14%);
+}
+
+.Header nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 32px;
+}
+
+.Header nav p {
     margin: 0;
-    background-color: beige;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.Layout > h1 {
+    margin: 44px 0 28px;
+    color: #15204b;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    letter-spacing: -0.045em;
+    text-align: center;
+}
+
+.Layout > section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 24px;
+}
+
+.Bookscard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e8e7e2;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgb(36 41 57 / 7%);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.Bookscard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgb(36 41 57 / 13%);
+}
+
+.Bookscard img {
+    order: -1;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f0eee8;
+}
+
+.Bookscard h2 {
+    margin: 18px 0 6px;
+    color: #20243a;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.Bookscard h3 {
+    margin: 0;
+    color: #777b89;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .Layout {
+        width: min(90vw, 420px);
+        padding-top: 16px;
+    }
+
+    .Header {
+        padding: 14px 18px;
+    }
+
+    .Header nav {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .Layout > h1 {
+        margin-top: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Bookscard {
+        transition: none;
+    }
 }
