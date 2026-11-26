@@ -10,9 +10,7 @@ const Clock = () => {
   return () => clearInterval(intervalId);
 }, []);
 
-    return (  
-        <p>{currentTime.toLocaleTimeString()}</p>
-    );
+    return <p className="clock-time">{currentTime.toLocaleTimeString()}</p>;
 }
  
 export default Clock;
