@@ -1,107 +1,208 @@
 .Layout {
-    width: 80vw;
-    max-width: 1100px;
+    width: min(1120px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 28px 0 56px;
+    padding: 28px 0 72px;
 }
 
 .Header {
-    padding: 14px 24px;
-    background: #15204b;
-    border-radius: 16px;
-    box-shadow: 0 12px 30px rgb(21 32 75 / 14%);
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    background: #17234d;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgb(23 35 77 / 14%);
 }
 
 .Header nav {
     display: flex;
-    justify-content: flex-end;
-    gap: 32px;
+    align-items: center;
+    gap: 6px;
 }
 
 .Header nav p {
     margin: 0;
-    color: #fff;
-    font-size: 0.95rem;
+    padding: 10px 16px;
+    border-radius: 11px;
+    color: #e8ebf6;
+    font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.Header nav p:first-child {
+    background: #f1c96b;
+    color: #17234d;
+}
+
+.Header nav p:not(:first-child):hover {
+    background: rgb(255 255 255 / 10%);
+    color: #fff;
 }
 
 .Layout > h1 {
-    margin: 44px 0 28px;
-    color: #15204b;
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    letter-spacing: -0.045em;
+    margin: 58px 0 36px;
+    color: #17234d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.4rem, 6vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
     text-align: center;
+}
+
+.Layout > h1::before {
+    display: block;
+    margin-bottom: 14px;
+    color: #a56d34;
+    content: "EEN GOED BOEK BEGINT HIER";
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
 }
 
 .Layout > section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    align-items: stretch;
     gap: 24px;
+}
+
+.Layout > section > h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    padding: 15px 19px;
+    border: 1px solid #e8e1d5;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 72%);
+    color: #555b69;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
 }
 
 .Bookscard {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     overflow: hidden;
     padding: 16px;
-    background: #fff;
-    border: 1px solid #e8e7e2;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgb(36 41 57 / 7%);
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    border: 1px solid #e9e3d8;
+    border-radius: 20px;
+    background: #fffefa;
+    box-shadow: 0 8px 24px rgb(45 42 35 / 6%);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
 .Bookscard:hover {
     transform: translateY(-5px);
-    box-shadow: 0 16px 34px rgb(36 41 57 / 13%);
+    border-color: #d7c7a6;
+    box-shadow: 0 18px 38px rgb(45 42 35 / 12%);
 }
 
 .Bookscard img {
     order: -1;
     width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    border-radius: 10px;
-    background: #f0eee8;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    background: #f0ede6;
+    object-fit: contain;
 }
 
 .Bookscard h2 {
-    margin: 18px 0 6px;
-    color: #20243a;
-    font-size: 1.15rem;
+    margin: 19px 2px 6px;
+    color: #202944;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
     line-height: 1.35;
 }
 
 .Bookscard h3 {
-    margin: 0;
-    color: #777b89;
-    font-size: 0.95rem;
+    margin: 0 2px 18px;
+    color: #77796f;
+    font-size: 0.9rem;
     font-weight: 500;
+    text-transform: capitalize;
+}
+
+.Bookscard button {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 11px;
+    background: #17234d;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 650;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.Bookscard button:hover {
+    transform: translateY(-1px);
+    background: #26396e;
+}
+
+.Bookscard button:focus-visible,
+.Header nav p:focus-visible {
+    outline: 3px solid #d5a94e;
+    outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
     .Layout {
-        width: min(90vw, 420px);
-        padding-top: 16px;
+        width: min(100% - 32px, 430px);
+        padding: 16px 0 48px;
     }
 
     .Header {
-        padding: 14px 18px;
+        justify-content: center;
+        padding: 8px;
     }
 
     .Header nav {
-        justify-content: space-between;
-        gap: 12px;
+        width: 100%;
+        justify-content: space-around;
+        gap: 2px;
+    }
+
+    .Header nav p {
+        padding: 10px 12px;
+        font-size: 0.82rem;
     }
 
     .Layout > h1 {
-        margin-top: 34px;
+        margin: 45px 0 28px;
+    }
+
+    .Layout > h1::before {
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+    }
+
+    .Layout > section {
+        gap: 16px;
+    }
+
+    .Bookscard {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .Bookscard h2 {
+        font-size: 1.05rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .Bookscard {
-        transition: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
