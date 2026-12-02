@@ -1,6 +1,8 @@
 const BookCounter = ({count}) => {
     return (  
-        <h2>Totaal aantal boeken in de lijst: {count} </h2>
+        <h2 className="BooksCount">
+            {count} {count === 1 ? 'boek' : 'boeken'} om te ontdekken
+        </h2>
 
     );
 }

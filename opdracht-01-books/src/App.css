@@ -1,105 +1,140 @@
-.Layout {
-    width: min(1120px, calc(100% - 48px));
-    margin: 0 auto;
-    padding: 28px 0 72px;
+.SiteHeader {
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid rgb(23 35 77 / 8%);
+    background: rgb(255 254 250 / 88%);
+    backdrop-filter: blur(14px);
 }
 
-.Header {
+.HeaderInner {
     display: flex;
-    justify-content: flex-end;
-    padding: 10px;
-    background: #17234d;
-    border: 1px solid rgb(255 255 255 / 12%);
-    border-radius: 18px;
-    box-shadow: 0 12px 30px rgb(23 35 77 / 14%);
+    width: min(1120px, calc(100% - 48px));
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
 }
 
-.Header nav {
+.Brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #17234d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+}
+
+.BrandMark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 11px;
+    background: #17234d;
+    color: #f1c96b;
+    font-size: 1.1rem;
+}
+
+.MainNav {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
-.Header nav p {
-    margin: 0;
-    padding: 10px 16px;
-    border-radius: 11px;
-    color: #e8ebf6;
+.MainNav a {
+    padding: 10px 15px;
+    border-radius: 999px;
+    color: #596078;
     font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    text-decoration: none;
     transition: background-color 180ms ease, color 180ms ease;
 }
 
-.Header nav p:first-child {
-    background: #f1c96b;
+.MainNav a:hover {
+    background: #f1eee6;
     color: #17234d;
 }
 
-.Header nav p:not(:first-child):hover {
-    background: rgb(255 255 255 / 10%);
+.MainNav a.active {
+    background: #17234d;
     color: #fff;
 }
 
-.Layout > h1 {
-    margin: 58px 0 36px;
-    color: #17234d;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.4rem, 6vw, 4.25rem);
-    font-weight: 600;
-    letter-spacing: -0.055em;
-    line-height: 1.05;
+.Layout {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 76px 0 88px;
+}
+
+.Hero {
+    max-width: 720px;
+    margin: 0 auto 54px;
     text-align: center;
 }
 
-.Layout > h1::before {
-    display: block;
-    margin-bottom: 14px;
-    color: #a56d34;
-    content: "EEN GOED BOEK BEGINT HIER";
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.19em;
+.Eyebrow {
+    margin: 0 0 16px;
+    color: #9a6d2e;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
 }
 
-.Layout > section {
+.Hero h1 {
+    margin: 0;
+    color: #17234d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 500;
+    letter-spacing: -0.065em;
+    line-height: 1.02;
+}
+
+.HeroText {
+    max-width: 510px;
+    margin: 20px auto 0;
+    color: #697083;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.BooksList {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     align-items: stretch;
-    gap: 24px;
+    gap: 22px;
 }
 
-.Layout > section > h2 {
+.BooksCount {
     grid-column: 1 / -1;
     margin: 0 0 2px;
-    padding: 15px 19px;
-    border: 1px solid #e8e1d5;
-    border-radius: 14px;
-    background: rgb(255 255 255 / 72%);
-    color: #555b69;
+    color: #697083;
     font-size: 0.95rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
 }
 
 .Bookscard {
     display: flex;
-    flex-direction: column;
     min-width: 0;
+    flex-direction: column;
     overflow: hidden;
-    padding: 16px;
-    border: 1px solid #e9e3d8;
+    padding: 14px;
+    border: 1px solid #e9e4d9;
     border-radius: 20px;
     background: #fffefa;
-    box-shadow: 0 8px 24px rgb(45 42 35 / 6%);
+    box-shadow: 0 8px 26px rgb(23 35 77 / 5%);
     transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
 .Bookscard:hover {
     transform: translateY(-5px);
     border-color: #d7c7a6;
-    box-shadow: 0 18px 38px rgb(45 42 35 / 12%);
+    box-shadow: 0 18px 38px rgb(23 35 77 / 12%);
 }
 
 .Bookscard img {
@@ -108,93 +143,106 @@
     aspect-ratio: 3 / 4;
     border-radius: 12px;
     background: #f0ede6;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .Bookscard h2 {
-    margin: 19px 2px 6px;
+    margin: 18px 3px 5px;
     color: #202944;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.2rem;
+    font-size: 1.16rem;
     line-height: 1.35;
 }
 
 .Bookscard h3 {
-    margin: 0 2px 18px;
+    margin: 0 3px 18px;
     color: #77796f;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 500;
     text-transform: capitalize;
 }
 
 .Bookscard button {
     width: 100%;
+    min-height: 44px;
     margin-top: auto;
-    padding: 12px 14px;
+    padding: 11px 14px;
     border: 0;
     border-radius: 11px;
-    background: #17234d;
-    color: #fff;
+    background: #f1c96b;
+    color: #17234d;
     cursor: pointer;
     font: inherit;
-    font-size: 0.84rem;
-    font-weight: 650;
+    font-size: 0.85rem;
+    font-weight: 700;
     transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .Bookscard button:hover {
     transform: translateY(-1px);
-    background: #26396e;
+    background: #e8bb55;
 }
 
-.Bookscard button:focus-visible,
-.Header nav p:focus-visible {
-    outline: 3px solid #d5a94e;
+.MainNav a:focus-visible,
+.Brand:focus-visible,
+.Bookscard button:focus-visible {
+    outline: 3px solid #c18d39;
     outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
+    .HeaderInner,
     .Layout {
         width: min(100% - 32px, 430px);
-        padding: 16px 0 48px;
     }
 
-    .Header {
-        justify-content: center;
-        padding: 8px;
+    .HeaderInner {
+        min-height: 68px;
     }
 
-    .Header nav {
-        width: 100%;
-        justify-content: space-around;
-        gap: 2px;
+    .Brand {
+        gap: 7px;
+        font-size: 1.15rem;
     }
 
-    .Header nav p {
-        padding: 10px 12px;
-        font-size: 0.82rem;
+    .BrandMark {
+        width: 30px;
+        height: 30px;
     }
 
-    .Layout > h1 {
-        margin: 45px 0 28px;
+    .MainNav {
+        gap: 0;
     }
 
-    .Layout > h1::before {
-        font-size: 0.6rem;
+    .MainNav a {
+        padding: 9px 10px;
+        font-size: 0.79rem;
+    }
+
+    .Layout {
+        padding: 58px 0 56px;
+    }
+
+    .Hero {
+        margin-bottom: 40px;
+    }
+
+    .Eyebrow {
+        font-size: 0.62rem;
         letter-spacing: 0.14em;
     }
 
-    .Layout > section {
+    .HeroText {
+        font-size: 0.95rem;
+    }
+
+    .BooksList {
         gap: 16px;
     }
 
     .Bookscard {
         padding: 12px;
         border-radius: 16px;
-    }
-
-    .Bookscard h2 {
-        font-size: 1.05rem;
     }
 }
 

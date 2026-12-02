@@ -24,6 +24,8 @@ function App() {
    <h1>hello world</h1>
    <h2> het getal is {number}</h2>
    </>
+  )
+}
 
   
 export default App

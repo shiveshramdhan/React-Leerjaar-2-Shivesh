@@ -1,20 +1,20 @@
 
 
 import BooksList from '../components/BooksList';
-import Layout from '../components/Layout';
 
 
 const Home = () => {
   return (
-    <section>
-      <h1>Home</h1>
-      <Layout>
-    
-        <h1>Opdracht 1 - Books</h1>
-
-        <BooksList />
-      </Layout>
-    </section>
+    <main className="Layout">
+      <div className="Hero">
+        <p className="Eyebrow">Een wereld tussen twee kaften</p>
+        <h1>Verhalen die je bijblijven.</h1>
+        <p className="HeroText">
+          Van magische avonturen tot spannende klassiekers — vind je volgende favoriet.
+        </p>
+      </div>
+      <BooksList />
+    </main>
   );
 };
 

@@ -24,11 +24,11 @@ const BooksList = () => {
       
   ]);
   return (
-    <section>
+    <section className="BooksList" aria-label="Boeken in de lijst">
       {/* <Books Title="Harry Potter and the sorcerers stone" author="joanne Rowling" img="./images/book-1.png"/> */}
       <BookCounter count={books.length} />
       {books.map((book) => (
-        <Book title={book.title} author={book.author} img={book.img} />
+        <Book key={book.title} title={book.title} author={book.author} img={book.img} />
         
       ))}
     </section>

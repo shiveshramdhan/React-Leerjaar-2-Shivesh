@@ -1,16 +1,21 @@
-import { Link, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 
 const Navigation = () => {
   return (
     <>
-      <nav>
-        <ul>
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/about">Over Ons</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
-        </ul>
-      </nav>
-      
+      <header className="SiteHeader">
+        <div className="HeaderInner">
+          <Link className="Brand" to="/" aria-label="Leeshoek - home">
+            <span className="BrandMark" aria-hidden="true">L</span>
+            <span>leeshoek</span>
+          </Link>
+          <nav className="MainNav" aria-label="Hoofdnavigatie">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/about">Over ons</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
+          </nav>
+        </div>
+      </header>
       <Outlet />
     </>
   );
