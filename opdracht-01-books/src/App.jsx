@@ -1,19 +1,29 @@
-import './App.css'
-
-import BooksList from './components/BooksList'
-import Header from './components/Header'
-import Layout from './components/Layout'
+// src/App.jsx - Finale versie
+import { BrowserRouter, Route, Routes } from 'react-router';
+import Navigation from './pages/Navigation';
+import Home from './pages/Home';
+import About from './pages/About';
+import NoPage from './pages/NoPage';
 
 function App() {
-
   return (
-    <Layout>
-       <Header />
-      <h1>Opdracht 1 - Books</h1>
-     
-      <BooksList />
-    </Layout>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigation />}>
+          <Route index element={<Home />} />
+          <Route path='/home' element={<Home />} />
+          <Route path="/about" element={<About />} />
+          
+          <Route path="*" element={<NoPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
+ 
+ 
+ 
+ 
+ 

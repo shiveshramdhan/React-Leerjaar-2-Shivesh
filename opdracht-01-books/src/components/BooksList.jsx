@@ -20,16 +20,8 @@ const BooksList = () => {
       author: "Suzanne Collins",
       img: "./images/book-3.png",
     },
-      {
-      title: "The Hunger Games",
-      author: "Suzanne Collins",
-      img: "./images/book-3.png",
-    },
-        {
-      title: "The Hunger Games",
-      author: "Suzanne Collins",
-      img: "./images/book-3.png",
-    },
+    
+      
   ]);
   return (
     <section>
